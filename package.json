@@ -1,0 +1,42 @@
+{
+  "name": "xml-to-csv-converter",
+  "version": "1.0.0",
+  "description": "Convert XML files to CSV format and upload to Supabase",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/main.js",
+    "start:all": "npm run build && node dist/main.js --all",
+    "upload": "npm run build && node dist/upload-to-supabase.js",
+    "test-supabase": "npm run build && node dist/test-supabase.js",
+    "test-cleaner": "npm run build && node dist/test-data-cleaner.js",
+    "dev": "ts-node src/main.ts",
+    "dev:all": "ts-node src/main.ts --all",
+    "dev:upload": "ts-node src/upload-to-supabase.ts",
+    "dev:test": "ts-node src/test-supabase.ts",
+    "dev:test-cleaner": "ts-node src/test-data-cleaner.ts",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "dotenv": "^17.2.1",
+    "fast-csv": "^4.3.6",
+    "unzipper": "^0.12.3",
+    "xml-stream": "^0.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "xml",
+    "csv",
+    "converter",
+    "supabase",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT"
+}
